@@ -39,6 +39,9 @@ def main():
     written = OUTPUT_PATH.read_text(encoding="utf-8")
     if written != line:
         raise ValueError("entry.txt did not round-trip byte-identical")
+    if len(written) > 240:
+        raise ValueError("entry.txt is over the 240-character gate")
+    print(f"{len(written)} chars: {written}")
 
 
 if __name__ == "__main__":
